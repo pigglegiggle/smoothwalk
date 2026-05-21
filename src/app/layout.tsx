@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
+import { AntdRegistry } from '@ant-design/nextjs-registry';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import Providers from './providers';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -15,24 +17,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Smooth City | Civic Accessibility & Infrastructure Intelligence',
+  title: 'SmoothWalk | Bangkok Accessibility Map',
   description:
-    'A crowdsourced mapping platform to report, analyze, and prioritize hidden urban mobility obstacles for wheelchair users, elderly, visually impaired, and pedestrians.',
-  keywords: [
-    'urban planning',
-    'accessibility',
-    'civic tech',
-    'disability rights',
-    'smart city',
-    'infrastructure',
-    'pedestrian safety',
-  ],
+    'Report, review, and prioritize sidewalk accessibility issues across Bangkok.',
+  keywords: ['Bangkok', 'accessibility', 'sidewalks', 'civic tech', 'mapping'],
 };
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
 };
 
 export default function RootLayout({
@@ -45,12 +38,14 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col bg-background text-foreground antialiased font-sans">
-        <Navbar />
-        <main className="flex-grow animate-fade-in">
-          {children}
-        </main>
-        <Footer />
+      <body className="min-h-screen bg-background text-foreground antialiased font-sans">
+        <AntdRegistry>
+          <Providers>
+            <Navbar />
+            <main className="min-h-[calc(100vh-116px)]">{children}</main>
+            <Footer />
+          </Providers>
+        </AntdRegistry>
       </body>
     </html>
   );
